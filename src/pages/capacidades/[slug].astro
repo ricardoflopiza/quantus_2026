@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ciclo from '../../components/Ciclo.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import Cierre from '../../components/Cierre.astro';
+
+export async function getStaticPaths() {
+  const capacidades = await getCollection('capacidades');
+  return capacidades.map((c) => ({ params: { slug: c.id }, props: { capacidad: c } }));
+}
+
+const { capacidad } = Astro.props;
+const { Content } = await render(capacidad);
+
+const productos = (await getCollection('productos'))
+  .filter((p) => p.data.capacidad === capacidad.id)
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const todas = (await getCollection('capacidades')).sort((a, b) => a.data.orden - b.data.orden);
+const indice = todas.findIndex((c) => c.id === capacidad.id);
+const siguiente = todas[(indice + 1) % todas.length];
+---
+
+<Base
+  titulo={`${capacidad.data.titulo} · Capacidades`}
+  seccion="capacidades"
+  descripcion={capacidad.data.resumen}
+>
+  <section class="cabecera oscuro">
+    <div class="contenedor franja">
+      <div class="cabecera__marca">
+        <span class="cabecera__numeral" aria-hidden="true">{capacidad.data.numeral}</span>
+        <p class="rotulo">Capacidad {capacidad.data.orden} de 4</p>
+      </div>
+      <div class="pila pila--corta">
+        <h1>{capacidad.data.titulo}</h1>
+        <p class="cabecera__dolor">{capacidad.data.dolor}</p>
+        <p class="cabecera__resumen">{capacidad.data.descripcion}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor franja">
+      <div class="pila pila--corta">
+        <p class="rotulo">Disciplinas que integra</p>
+        <ul class="lista">
+          {capacidad.data.disciplinas.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+      <div class="prosa">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--ajustada productos-capacidad">
+    <div class="contenedor pila">
+      <div class="franja">
+        <p class="rotulo">Qué se contrata</p>
+        <h2>Productos de esta capacidad</h2>
+      </div>
+      <div class="rejilla rejilla--2">
+        {
+          productos.map((p) => (
+            <TarjetaProducto
+              codigo={p.data.codigo}
+              titulo={p.data.titulo}
+              resultado={p.data.resultado}
+              problema={p.data.problema}
+              slug={p.id}
+              duracion={p.data.duracion}
+              formato={p.data.formato}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor pila">
+      <div class="franja">
+        <p class="rotulo">El ciclo</p>
+        <p>
+          {capacidad.data.titulo} es una de las cuatro. Lo que sigue naturalmente es
+          <a href={`/capacidades/${siguiente.id}`}>{siguiente.data.titulo.toLowerCase()}</a>.
+        </p>
+      </div>
+      <Ciclo activa={capacidad.id} />
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .cabecera {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background:
+      radial-gradient(100% 90% at 10% 0%, rgba(119, 187, 200, .12), transparent 60%),
+      var(--azul-noche);
+  }
+  .cabecera h1 { color: #F4F8FB; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .cabecera__marca { display: flex; flex-direction: column; gap: .3rem; }
+  .cabecera__numeral { font-size: 2.2rem; line-height: 1; color: var(--celeste); }
+  .cabecera__dolor {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #C6D5E0;
+    border-left: 2px solid var(--celeste);
+    padding-left: 1rem;
+  }
+  .cabecera__resumen { color: var(--tinta-2); }
+
+  .productos-capacidad { background: var(--papel-3); border-block: 1px solid var(--linea); }
+
+  .prosa { display: flex; flex-direction: column; gap: 1.1rem; }
+  .prosa :global(p) { max-width: var(--medida); }
+  .prosa :global(h2) { font-size: 1.5rem; margin-top: .8rem; }
+</style>

@@ -1,0 +1,120 @@
+---
+const anio = new Date().getFullYear();
+
+const columnas = [
+  {
+    titulo: 'Capacidades',
+    enlaces: [
+      { href: '/capacidades/comprender', texto: 'Comprender' },
+      { href: '/capacidades/disenar', texto: 'Diseñar' },
+      { href: '/capacidades/construir', texto: 'Construir' },
+      { href: '/capacidades/aprender', texto: 'Aprender' },
+    ],
+  },
+  {
+    titulo: 'Empresa',
+    enlaces: [
+      { href: '/productos', texto: 'Productos' },
+      { href: '/casos', texto: 'Casos' },
+      { href: '/metodo', texto: 'Método' },
+      { href: '/nosotros', texto: 'Nosotros' },
+      { href: '/ideas', texto: 'Ideas' },
+    ],
+  },
+];
+---
+
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <div class="pie__marca">
+      <p class="pie__nombre">QUANTUS</p>
+      <p class="fina">
+        Ayudamos a organizaciones complejas a comprender sus problemas, diseñar soluciones,
+        implementarlas y aprender de los resultados.
+      </p>
+      <div class="pie__contacto">
+        <a href="mailto:contacto@quantus.cl">contacto@quantus.cl</a>
+        <span>Providencia, Santiago de Chile</span>
+      </div>
+      <div class="pie__redes">
+        <a href="https://www.linkedin.com/company/19110524" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/quantus.cl" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+
+    {
+      columnas.map((c) => (
+        <nav class="pie__columna" aria-label={c.titulo}>
+          <p class="rotulo">{c.titulo}</p>
+          <ul>
+            {c.enlaces.map((e) => (
+              <li>
+                <a href={e.href}>{e.texto}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+
+    <div class="pie__columna">
+      <p class="rotulo">Empezar</p>
+      <p class="fina">
+        Una conversación de 60 minutos, sin costo: sale de ahí con un diagnóstico preliminar del
+        problema y una recomendación de por dónde partir.
+      </p>
+      <a class="boton" href="/contacto">Agendar diagnóstico</a>
+    </div>
+  </div>
+
+  <div class="contenedor pie__legal">
+    <p>© {anio} Quantus · Santiago de Chile</p>
+    <a href="/legal/privacidad">Privacidad y tratamiento de datos</a>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    border-top: 1px solid var(--linea);
+    background: var(--papel-3);
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+    margin-top: clamp(3rem, 8vw, 6rem);
+  }
+  .pie__interior {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+  @media (max-width: 860px) {
+    .pie__interior { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+    .pie__marca { grid-column: 1 / -1; }
+  }
+  @media (max-width: 460px) {
+    .pie__interior { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .pie__marca { display: flex; flex-direction: column; gap: .8rem; max-width: 26rem; }
+  .pie__nombre { font-family: var(--mono); font-size: 1rem; letter-spacing: .28em; }
+  .pie__contacto { display: flex; flex-direction: column; gap: .15rem; font-size: .9rem; color: var(--tinta-2); }
+  .pie__redes { display: flex; gap: 1rem; font-size: .85rem; }
+
+  .pie__columna { display: flex; flex-direction: column; gap: .7rem; }
+  .pie__columna ul { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+  .pie__columna a { font-size: .9rem; color: var(--tinta-2); text-decoration: none; }
+  .pie__columna a:hover { color: var(--azul); text-decoration: underline; }
+  .pie__columna .boton { align-self: flex-start; }
+
+  .pie__legal {
+    border-top: 1px solid var(--linea);
+    padding-block: 1.1rem 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    justify-content: space-between;
+    font-size: .78rem;
+    color: var(--tinta-3);
+  }
+  .pie__legal a { color: var(--tinta-3); text-decoration: none; }
+  .pie__legal a:hover { color: var(--azul); text-decoration: underline; }
+</style>

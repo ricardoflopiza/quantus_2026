@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+
+/**
+ * El sitio anterior era una sola página con anclas (#services, #fields, #who_inicial).
+ * Esos enlaces siguen circulando en correos y documentos: acá se redirigen al
+ * equivalente de la nueva arquitectura en vez de dejar al visitante en un error.
+ */
+const destinos = [
+  { href: '/capacidades', texto: 'Capacidades', glosa: 'Comprender, diseñar, construir y aprender' },
+  { href: '/productos', texto: 'Productos', glosa: 'Los doce encargos que se pueden contratar' },
+  { href: '/metodo', texto: 'Método', glosa: 'Cómo trabajamos y qué no negociamos' },
+  { href: '/contacto', texto: 'Contacto', glosa: 'Agendar una conversación de diagnóstico' },
+];
+---
+
+<Base
+  titulo="Página no encontrada"
+  descripcion="La dirección que buscaba no existe en este sitio."
+>
+  <section class="seccion error">
+    <div class="contenedor franja">
+      <p class="rotulo">Error 404</p>
+      <div class="pila">
+        <h1>Esa dirección no existe.</h1>
+        <p>
+          El sitio cambió de estructura: antes era una sola página con secciones y ahora cada
+          capacidad, producto y caso tiene su propia dirección. Si llegó desde un enlace antiguo,
+          es probable que lo que buscaba esté en alguno de estos lugares.
+        </p>
+        <ul class="destinos">
+          {
+            destinos.map((d) => (
+              <li>
+                <a href={d.href}>
+                  <span class="destinos__texto">{d.texto}</span>
+                  <span class="destinos__glosa">{d.glosa}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  // Las anclas de la versión anterior del sitio, redirigidas a su equivalente actual.
+  (function () {
+    var mapa = {
+      '#services': '/capacidades',
+      '#fields': '/nosotros',
+      '#who_inicial': '/nosotros',
+      '#contact': '/contacto',
+    };
+    var destino = mapa[window.location.hash];
+    if (destino) window.location.replace(destino);
+  })();
+</script>
+
+<style>
+  .error { padding-block: clamp(3rem, 10vw, 7rem); }
+  .destinos { list-style: none; display: flex; flex-direction: column; gap: 0; padding: 0; margin-top: .6rem; }
+  .destinos li { border-top: 1px solid var(--linea); }
+  .destinos li:last-child { border-bottom: 1px solid var(--linea); }
+  .destinos a {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+    padding: .85rem .2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background .16s ease;
+  }
+  .destinos a:hover { background: var(--papel-3); }
+  .destinos__texto { font-family: var(--serif); font-size: 1.2rem; }
+  .destinos__glosa { font-size: .88rem; color: var(--tinta-3); }
+</style>

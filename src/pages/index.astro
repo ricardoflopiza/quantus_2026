@@ -1,0 +1,502 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ciclo from '../components/Ciclo.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import Cierre from '../components/Cierre.astro';
+
+const productos = (await getCollection('productos')).sort((a, b) => a.data.orden - b.data.orden);
+const destacados = productos.filter((p) => p.data.destacado);
+
+const casos = (await getCollection('casos')).filter((c) => !c.data.borrador);
+const ideas = (await getCollection('ideas'))
+  .filter((i) => !i.data.borrador)
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 3);
+
+const segmentos = [
+  {
+    titulo: 'Sector público y territorial',
+    quienes: 'Ministerios, servicios, municipios y gobiernos regionales',
+    texto:
+      'Decisiones que hay que justificar ante la contraloría, el concejo y la ciudadanía. Trabajamos el ciclo completo: diagnóstico territorial, diseño de política, el sistema que la ejecuta y la evaluación que la defiende.',
+    productos: ['P3', 'P6', 'P7', 'P10'],
+  },
+  {
+    titulo: 'Fundaciones y cooperación',
+    quienes: 'Fundaciones, ONG y organismos de cooperación internacional',
+    texto:
+      'La pregunta del donante es siempre la misma: ¿esto funcionó? Diseñamos la evaluación desde el principio del programa, no al final, y dejamos instalado el sistema de monitoreo que la hace posible.',
+    productos: ['P10', 'P1', 'P8', 'X1'],
+  },
+  {
+    titulo: 'Organizaciones complejas',
+    quienes: 'Educación superior, salud, holdings y aseguradoras',
+    texto:
+      'Muchas áreas, muchos sistemas y ninguna versión común de lo que está pasando. Diagnóstico organizacional, escucha continua, tableros de decisión y los sistemas que sostienen los procesos críticos.',
+    productos: ['P1', 'P2', 'P8', 'P5'],
+  },
+];
+---
+
+<Base
+  titulo="Quantus · Decisiones que resisten el escrutinio"
+  tituloCompleto={true}
+  descripcion="Ayudamos a organizaciones complejas a comprender sus problemas, diseñar soluciones, implementarlas y aprender de los resultados. Un solo equipo para el ciclo completo."
+>
+  <!-- B1 · Hero -->
+  <section class="portada oscuro">
+    <div class="contenedor portada__interior">
+      <div class="portada__texto">
+        <p class="rotulo">Inteligencia organizacional aplicada</p>
+        <h1>Decisiones que resisten el escrutinio.</h1>
+        <p class="portada__bajada">
+          Ayudamos a organizaciones complejas a comprender sus problemas, diseñar soluciones,
+          implementarlas y probar que funcionan.
+        </p>
+        <div class="portada__acciones">
+          <a class="boton" href="/contacto">Agendar una conversación de diagnóstico</a>
+          <a class="boton boton--linea" href="/metodo">Cómo trabajamos</a>
+        </div>
+      </div>
+
+      <div class="portada__ciclo">
+        <p class="rotulo">Un solo equipo para el ciclo completo</p>
+        <Ciclo variante="hero" />
+      </div>
+    </div>
+  </section>
+
+  <!-- B2 · Credibilidad -->
+  <section class="seccion seccion--ajustada credibilidad">
+    <div class="contenedor franja">
+      <p class="rotulo">Confían en nosotros</p>
+      <div class="pila pila--corta">
+        <ul class="credibilidad__logos" aria-label="Organizaciones con las que hemos trabajado">
+          {
+            Array.from({ length: 5 }).map(() => (
+              <li class="credibilidad__hueco" aria-hidden="true">
+                <span>pendiente</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="fina">
+          Los logos de las organizaciones con las que hemos trabajado se publican una vez
+          confirmada la autorización de uso de cada marca.
+          <!--
+            PARA ACTIVAR: los archivos ya están en /public/images/clientes/
+            (unesco.png, inter.png, nuevos_aires.png, obs.png, comp.png).
+            Reemplazar la lista de huecos de arriba por <img> con su alt correspondiente
+            y borrar este párrafo.
+          -->
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B3 · El problema -->
+  <section class="seccion problema">
+    <div class="contenedor franja">
+      <p class="rotulo">El punto de partida</p>
+      <div class="pila">
+        <h2>Su organización probablemente no tiene un problema de datos.</h2>
+        <div class="problema__citas">
+          <blockquote>
+            <p>«Sé que algo no funciona, pero cada área me da una versión distinta.»</p>
+          </blockquote>
+          <blockquote>
+            <p>«Tengo que ir al directorio y no tengo con qué sostener lo que propongo.»</p>
+          </blockquote>
+          <blockquote>
+            <p>«Llevamos cuatro años con este programa y nadie sabe si sirvió.»</p>
+          </blockquote>
+        </div>
+        <p>
+          Son tres formas del mismo problema: decidir sin saber. Y ninguna se resuelve con un
+          informe más ni con otro tablero. Se resuelven con evidencia construida con criterio,
+          traducida a una decisión, implementada, y medida de nuevo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B4 · El ciclo -->
+  <section class="seccion ciclo-seccion">
+    <div class="contenedor pila">
+      <div class="franja">
+        <p class="rotulo">Cómo trabajamos</p>
+        <div class="pila pila--corta">
+          <h2>Un solo equipo para el ciclo completo.</h2>
+          <p>
+            La mayoría de los proveedores cubre una etapa y entrega el problema a la siguiente: la
+            consultora de estrategia no implementa, la de software no diagnostica, la de estudios
+            entrega un informe y se va. En cada traspaso se pierde el contexto, que es justamente
+            lo que no cabe en un documento. <strong>Nosotros no soltamos el hilo.</strong>
+          </p>
+        </div>
+      </div>
+      <Ciclo />
+    </div>
+  </section>
+
+  <!-- B5 · El motor -->
+  <section class="seccion oscuro motor">
+    <div class="contenedor franja">
+      <p class="rotulo">Lo que lo hace posible</p>
+      <div class="pila">
+        <h2>Nuestro propio motor de datos, inteligencia artificial y software.</h2>
+        <p>
+          No subcontratamos la parte técnica: la construimos. Modelos, plataformas, automatización
+          y visualización propios nos permiten hacer en semanas lo que el método tradicional hace
+          en meses, sin bajar el estándar de evidencia.
+        </p>
+        <p>
+          Y todo resultado nuestro es reproducible: se puede reconstruir, paso por paso, cómo
+          llegamos a él. Es lo que permite defender una conclusión incómoda cuando alguien la
+          cuestiona.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B6 · Productos destacados -->
+  <section class="seccion">
+    <div class="contenedor pila">
+      <div class="franja">
+        <p class="rotulo">Qué se puede contratar</p>
+        <div class="pila pila--corta">
+          <h2>Capacidades para entender el problema. Productos para resolverlo.</h2>
+          <p>
+            Cada encargo tiene alcance, entregables, duración y resultado definidos antes de
+            empezar. Tres de los doce, para empezar a mirar:
+          </p>
+        </div>
+      </div>
+      <div class="rejilla rejilla--2">
+        {
+          destacados.map((p) => (
+            <TarjetaProducto
+              codigo={p.data.codigo}
+              titulo={p.data.titulo}
+              resultado={p.data.resultado}
+              problema={p.data.problema}
+              slug={p.id}
+              duracion={p.data.duracion}
+              formato={p.data.formato}
+            />
+          ))
+        }
+      </div>
+      <p><a class="enlace-flecha" href="/productos">Ver el catálogo completo</a></p>
+    </div>
+  </section>
+
+  <!-- B7 · Casos -->
+  <section class="seccion casos-home">
+    <div class="contenedor franja">
+      <p class="rotulo">Trabajo hecho</p>
+      {
+        casos.length > 0 ? (
+          <div class="pila">
+            <h2>Casos</h2>
+            <div class="rejilla">
+              {casos.slice(0, 3).map((c) => (
+                <a class="caso-mini" href={`/casos/${c.id}`}>
+                  <span class="caso-mini__cifra cifra">{c.data.cifra.valor}</span>
+                  <span class="caso-mini__glosa">{c.data.cifra.glosa}</span>
+                  <span class="caso-mini__titulo">{c.data.titulo}</span>
+                  <span class="caso-mini__cliente">{c.data.cliente}</span>
+                </a>
+              ))}
+            </div>
+            <p>
+              <a class="enlace-flecha" href="/casos">
+                Ver todos los casos
+              </a>
+            </p>
+          </div>
+        ) : (
+          <div class="pila pila--corta">
+            <h2>Casos</h2>
+            <p>
+              Estamos documentando nuestros casos con la cifra de resultado verificada y la
+              autorización de cada organización. Preferimos publicarlos así, aunque tome más
+              tiempo: <strong>un caso sin cifra no dice nada</strong>.
+            </p>
+            <p class="fina">
+              Si quiere referencias concretas de trabajos en su sector antes de que estén
+              publicadas, pídalas y se las enviamos.
+            </p>
+            <p>
+              <a class="enlace-flecha" href="/contacto">
+                Pedir referencias
+              </a>
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- B8 · Segmentos -->
+  <section class="seccion">
+    <div class="contenedor pila">
+      <div class="franja">
+        <p class="rotulo">Con quién trabajamos</p>
+        <div class="pila pila--corta">
+          <h2>Organizaciones que tienen que justificar lo que deciden.</h2>
+          <p>
+            No trabajamos con todo tipo de organizaciones. Trabajamos con las que enfrentan
+            decisiones complejas y tienen que responder por ellas ante alguien.
+          </p>
+        </div>
+      </div>
+      <div class="rejilla">
+        {
+          segmentos.map((s) => (
+            <article class="tarjeta segmento">
+              <p class="rotulo">{s.quienes}</p>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+              <p class="segmento__productos">{s.productos.join(' · ')}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- B9 · Capacidad instalada -->
+  <section class="seccion seccion--ajustada">
+    <div class="contenedor franja">
+      <p class="rotulo">Nuestro compromiso</p>
+      <div class="pila">
+        <h2>Al terminar, su equipo sabe hacerlo.</h2>
+        <p>
+          Entregamos los datos, el código, los manuales y la capacidad de operarlos. No construimos
+          dependencia: construimos capacidad. Si mañana quiere continuar con otro proveedor —o sin
+          ninguno—, puede.
+        </p>
+        <p class="fina">
+          Suena a que va contra nuestro negocio y hace lo contrario: nos permite dejar de facturar
+          lo repetitivo y quedarnos con los encargos difíciles, que son los que valen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B10 · Método -->
+  <section class="seccion metodo-home">
+    <div class="contenedor franja">
+      <p class="rotulo">Método</p>
+      <div class="pila">
+        <h2>Tres reglas que no negociamos.</h2>
+        <ol class="metodo-home__reglas">
+          <li>
+            <h3>Reproducibilidad</h3>
+            <p>
+              Todo resultado se puede reconstruir desde los datos originales. Entregamos datos y
+              código con cada encargo.
+            </p>
+          </li>
+          <li>
+            <h3>Los datos son de quien los genera</h3>
+            <p>
+              Las personas que responden una encuesta nuestra saben qué se hará con sus respuestas,
+              y el anonimato es una propiedad técnica del sistema, no una promesa del correo de
+              invitación.
+            </p>
+          </li>
+          <li>
+            <h3>Decimos también cuando no funcionó</h3>
+            <p>
+              Un evaluador que siempre encuentra impacto positivo no está evaluando. Si el
+              resultado es incómodo, igual se reporta.
+            </p>
+          </li>
+        </ol>
+        <p><a class="enlace-flecha" href="/metodo">El método completo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B11 · Ideas -->
+  {
+    ideas.length > 0 && (
+      <section class="seccion">
+        <div class="contenedor franja">
+          <p class="rotulo">Ideas</p>
+          <div class="pila">
+            <h2>En qué estamos pensando.</h2>
+            <ul class="lista-ideas">
+              {ideas.map((i) => (
+                <li>
+                  <a href={`/ideas/${i.id}`}>
+                    <span class="lista-ideas__tipo">{i.data.tipo}</span>
+                    <span class="lista-ideas__titulo">{i.data.titulo}</span>
+                    <span class="lista-ideas__bajada">{i.data.bajada}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a class="enlace-flecha" href="/ideas">
+                Todas las publicaciones
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- B12 · Cierre -->
+  <Cierre />
+</Base>
+
+<style>
+  /* ── B1 hero ─────────────────────────────────────────── */
+  .portada {
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(119, 187, 200, .13), transparent 60%),
+      radial-gradient(90% 80% at 100% 100%, rgba(44, 95, 142, .3), transparent 55%),
+      var(--azul-noche);
+    padding-block: clamp(3rem, 8vw, 5.5rem) clamp(3rem, 7vw, 4.5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+  .portada__interior { display: flex; flex-direction: column; gap: clamp(2.5rem, 6vw, 4rem); }
+  .portada__texto { display: flex; flex-direction: column; gap: 1.1rem; max-width: 46rem; }
+  .portada h1 { color: #F4F8FB; }
+  .portada__bajada {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+    line-height: 1.45;
+    color: #B8C8D4;
+    max-width: 34em;
+  }
+  .portada__acciones { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .4rem; }
+  .portada__ciclo { display: flex; flex-direction: column; gap: .9rem; }
+
+  /* ── B2 credibilidad ─────────────────────────────────── */
+  .credibilidad__logos {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 0;
+  }
+  .credibilidad__hueco {
+    flex: 1 1 8rem;
+    min-height: 3.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--linea);
+    border-radius: var(--radio);
+    background: var(--papel-2);
+  }
+  .credibilidad__hueco span {
+    font-family: var(--mono);
+    font-size: .64rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--tinta-3);
+    opacity: .6;
+  }
+
+  /* ── B3 problema ─────────────────────────────────────── */
+  .problema__citas { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .problema__citas blockquote { margin: 0; border-left: 2px solid var(--celeste); padding-left: 1rem; }
+  .problema__citas p {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--tinta);
+    max-width: none;
+  }
+
+  /* ── B4 ciclo ────────────────────────────────────────── */
+  .ciclo-seccion { background: var(--papel-3); border-block: 1px solid var(--linea); }
+
+  /* ── B7 casos ────────────────────────────────────────── */
+  .caso-mini {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding: 1.2rem 1.3rem;
+    background: var(--papel-2);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .caso-mini:hover { border-color: var(--celeste-alto); transform: translateY(-2px); }
+  .caso-mini__cifra { font-size: 2rem; line-height: 1.1; color: var(--azul); }
+  .caso-mini__glosa { font-size: .82rem; color: var(--tinta-3); margin-bottom: .5rem; }
+  .caso-mini__titulo { font-family: var(--serif); font-size: 1.1rem; line-height: 1.25; }
+  .caso-mini__cliente { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--tinta-3); }
+
+  /* ── B8 segmentos ────────────────────────────────────── */
+  .segmento h3 { font-size: 1.25rem; }
+  .segmento__productos {
+    margin-top: auto;
+    padding-top: .7rem;
+    border-top: 1px solid var(--linea-suave);
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    color: var(--tinta-3);
+  }
+
+  /* ── B10 método ──────────────────────────────────────── */
+  .metodo-home__reglas {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    counter-reset: regla;
+    padding: 0;
+  }
+  .metodo-home__reglas li { display: flex; flex-direction: column; gap: .35rem; counter-increment: regla; }
+  .metodo-home__reglas li::before {
+    content: counter(regla, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--celeste-alto);
+    letter-spacing: .1em;
+  }
+  .metodo-home__reglas h3 { font-size: 1.15rem; }
+  .metodo-home__reglas p { font-size: .92rem; color: var(--tinta-2); }
+
+  /* ── B11 ideas ───────────────────────────────────────── */
+  .lista-ideas { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .lista-ideas li { border-top: 1px solid var(--linea); }
+  .lista-ideas li:last-child { border-bottom: 1px solid var(--linea); }
+  .lista-ideas a {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: .2rem 1.5rem;
+    padding: 1rem .2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background .16s ease;
+  }
+  .lista-ideas a:hover { background: var(--papel-3); }
+  .lista-ideas__tipo {
+    grid-row: span 2;
+    font-family: var(--mono);
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .11em;
+    color: var(--tinta-3);
+    padding-top: .35em;
+  }
+  .lista-ideas__titulo { font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+  .lista-ideas__bajada { font-size: .9rem; color: var(--tinta-2); }
+  @media (max-width: 660px) {
+    .lista-ideas a { grid-template-columns: minmax(0, 1fr); }
+    .lista-ideas__tipo { grid-row: auto; }
+  }
+</style>

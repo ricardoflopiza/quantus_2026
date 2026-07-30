@@ -1,0 +1,91 @@
+---
+interface Props {
+  codigo: string;
+  titulo: string;
+  resultado: string;
+  slug: string;
+  duracion: string;
+  formato: 'proyecto' | 'suscripcion' | 'retainer';
+  problema?: string;
+  capacidad?: string;
+}
+const { codigo, titulo, resultado, slug, duracion, formato, problema, capacidad } = Astro.props;
+
+const etiquetaFormato = {
+  proyecto: 'Proyecto',
+  suscripcion: 'Suscripción',
+  retainer: 'Acompañamiento',
+}[formato];
+---
+
+<article class="ficha" data-capacidad={capacidad} data-formato={formato}>
+  <a class="ficha__enlace" href={`/productos/${slug}`}>
+    <header class="ficha__cabecera">
+      <span class="ficha__codigo">{codigo}</span>
+      <h3 class="ficha__titulo">{titulo}</h3>
+    </header>
+    {problema && <p class="ficha__problema">{problema}</p>}
+    <p class="ficha__resultado">{resultado}</p>
+    <footer class="ficha__pie">
+      <span>{etiquetaFormato}</span>
+      <span>{duracion}</span>
+    </footer>
+  </a>
+</article>
+
+<style>
+  .ficha { display: flex; }
+  .ficha[hidden] { display: none; }
+  .ficha__enlace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    padding: 1.25rem 1.3rem 1.1rem;
+    background: var(--papel-2);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .ficha__enlace:hover, .ficha__enlace:focus-visible {
+    border-color: var(--celeste-alto);
+    box-shadow: var(--sombra);
+    transform: translateY(-2px);
+  }
+
+  .ficha__cabecera { display: flex; gap: .7rem; align-items: baseline; }
+  .ficha__codigo {
+    font-family: var(--mono);
+    font-size: .74rem;
+    color: var(--celeste-alto);
+    flex-shrink: 0;
+  }
+  .ficha__titulo { font-size: 1.22rem; margin: 0; }
+
+  .ficha__problema {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--tinta-2);
+    max-width: none;
+    border-left: 2px solid var(--linea);
+    padding-left: .8rem;
+  }
+  .ficha__resultado { font-size: .92rem; color: var(--tinta-2); max-width: none; }
+
+  .ficha__pie {
+    margin-top: auto;
+    padding-top: .8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+    border-top: 1px solid var(--linea-suave);
+  }
+</style>

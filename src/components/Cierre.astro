@@ -1,0 +1,42 @@
+---
+interface Props {
+  titulo?: string;
+  texto?: string;
+}
+const {
+  titulo = 'Empecemos por entender el problema.',
+  texto = 'Una conversación de 60 minutos con nuestro equipo, sin costo: sale de ahí con un diagnóstico preliminar del problema y una recomendación de por dónde partir. La contrate con nosotros o no.',
+} = Astro.props;
+---
+
+<section class="cierre oscuro">
+  <div class="contenedor cierre__interior">
+    <div class="cierre__texto">
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="cierre__acciones">
+      <a class="boton" href="/contacto">Agendar la conversación</a>
+      <a class="cierre__correo" href="mailto:contacto@quantus.cl">contacto@quantus.cl</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cierre { padding-block: clamp(3rem, 7vw, 5rem); }
+  .cierre__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 780px) {
+    .cierre__interior { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  }
+  .cierre__texto { display: flex; flex-direction: column; gap: .8rem; }
+  .cierre__texto h2 { color: #F2F7FA; }
+  .cierre__texto p { color: var(--tinta-2); }
+  .cierre__acciones { display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; }
+  .cierre__correo { font-family: var(--mono); font-size: .82rem; color: var(--tinta-2); text-decoration: none; }
+  .cierre__correo:hover { color: var(--celeste); text-decoration: underline; }
+</style>

@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../components/Encabezado.astro';
+import { CORREO } from '../../config';
+
+const actualizado = 'julio de 2026';
+---
+
+<Base
+  titulo="Privacidad y tratamiento de datos"
+  descripcion="Cómo trata Quantus los datos personales, tanto en este sitio como en los encargos que ejecuta."
+>
+  <Encabezado
+    rotulo="Legal"
+    titulo="Privacidad y tratamiento de datos"
+    bajada="Trabajamos con datos de personas. Esta página explica qué hacemos con ellos, tanto en este sitio como en los encargos que ejecutamos."
+  />
+
+  <section class="seccion">
+    <div class="contenedor prosa">
+      <h2>1. Quién trata los datos</h2>
+      <p>
+        Quantus, con domicilio en Providencia, Santiago de Chile. Para cualquier consulta o
+        solicitud sobre sus datos personales: <a href={`mailto:${CORREO}`}>{CORREO}</a>.
+      </p>
+
+      <h2>2. Datos que recoge este sitio</h2>
+      <p>
+        Este sitio es estático y no usa cookies de publicidad ni de seguimiento entre sitios. Los
+        únicos datos personales que recibimos a través de él son los que usted escribe
+        voluntariamente en el formulario de contacto: nombre, organización, correo electrónico y la
+        descripción del problema que nos plantea.
+      </p>
+      <p>
+        Esos datos se usan exclusivamente para responderle y para preparar la conversación. No se
+        venden, no se ceden a terceros con fines comerciales y no se incorporan a ninguna lista de
+        difusión sin que usted lo pida.
+      </p>
+      <p>
+        El sitio guarda en su navegador una preferencia técnica —el tema claro u oscuro que
+        eligió—, que no lo identifica ni sale de su equipo.
+      </p>
+
+      <h2>3. Medición de uso</h2>
+      <p>
+        Si el sitio tiene activada una herramienta de analítica, se usa únicamente para conocer qué
+        contenidos resultan útiles, en forma agregada. No se cruza con los datos del formulario ni
+        se usa para perfilar personas.
+      </p>
+
+      <h2>4. Datos en los encargos que ejecutamos</h2>
+      <p>
+        Buena parte de nuestro trabajo implica tratar datos de terceros: trabajadores que responden
+        una encuesta interna, usuarios de un servicio público, beneficiarios de un programa social.
+        En esos casos, la organización que nos contrata es la responsable de los datos y Quantus
+        actúa como encargado del tratamiento, con estas reglas:
+      </p>
+      <ul>
+        <li>
+          <strong>Finalidad acotada.</strong> Los datos se usan sólo para el encargo específico
+          para el que fueron recogidos, y por el tiempo que dure.
+        </li>
+        <li>
+          <strong>Información a quien responde.</strong> Toda persona que participa en una
+          medición nuestra sabe, antes de responder, para qué se usará su respuesta, quién tendrá
+          acceso y por cuánto tiempo se conserva.
+        </li>
+        <li>
+          <strong>Anonimato verificable.</strong> Cuando comprometemos anonimato, lo garantizamos
+          técnicamente: ningún reporte se genera bajo el umbral mínimo de respuestas acordado, y
+          ese umbral se aplica también al cruce de filtros, que es donde ocurre la
+          reidentificación.
+        </li>
+        <li>
+          <strong>Separación e eliminación.</strong> Los identificadores se mantienen separados de
+          las respuestas y se eliminan al cierre del encargo, salvo que la organización requiera
+          conservarlos por una obligación legal.
+        </li>
+        <li>
+          <strong>Sin reutilización.</strong> No reutilizamos los datos de un cliente para otros
+          fines, ni para entrenar modelos, ni para producir análisis destinados a terceros.
+        </li>
+        <li>
+          <strong>Seguridad.</strong> Acceso restringido al equipo del encargo, cifrado en tránsito
+          y almacenamiento controlado.
+        </li>
+      </ul>
+
+      <h2>5. Sus derechos</h2>
+      <p>
+        Puede solicitarnos en cualquier momento acceso a los datos personales suyos que tengamos,
+        su rectificación o su eliminación, escribiendo a
+        <a href={`mailto:${CORREO}`}>{CORREO}</a>. Respondemos dentro de los plazos que establece
+        la Ley 19.628 sobre protección de la vida privada y su normativa vigente.
+      </p>
+      <p>
+        Si su solicitud se refiere a datos recogidos dentro de un encargo contratado por otra
+        organización, la trasladaremos a esa organización, que es la responsable, y se lo
+        informaremos.
+      </p>
+
+      <h2>6. Cambios</h2>
+      <p>
+        Si esta política cambia, se publicará la versión actualizada en esta misma dirección con su
+        nueva fecha.
+      </p>
+
+      <p class="fina">Última actualización: {actualizado}.</p>
+
+      <!--
+        PENDIENTE DE REVISIÓN LEGAL: este texto describe fielmente la práctica descrita
+        en /metodo, pero no reemplaza la revisión de un abogado, sobre todo si se
+        atienden clientes sujetos a la normativa europea (RGPD) o si se agregan
+        herramientas de terceros al sitio.
+      -->
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prosa { display: flex; flex-direction: column; gap: 1rem; }
+  .prosa h2 { font-size: 1.35rem; margin-top: 1.2rem; }
+  .prosa ul { padding-left: 1.3rem; display: flex; flex-direction: column; gap: .55rem; max-width: var(--medida); }
+  .prosa li::marker { color: var(--celeste-alto); }
+  .prosa li { color: var(--tinta-2); }
+</style>

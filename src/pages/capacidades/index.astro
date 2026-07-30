@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../components/Encabezado.astro';
+import Ciclo from '../../components/Ciclo.astro';
+import Cierre from '../../components/Cierre.astro';
+
+const capacidades = (await getCollection('capacidades')).sort((a, b) => a.data.orden - b.data.orden);
+const productos = (await getCollection('productos')).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<Base
+  titulo="Capacidades"
+  seccion="capacidades"
+  descripcion="Comprender, diseñar, construir y aprender: el ciclo completo de decisión de una organización, sostenido por un solo equipo."
+>
+  <Encabezado
+    rotulo="Capacidades"
+    titulo="Comprender. Diseñar. Construir. Aprender."
+    bajada="Cuatro capacidades que forman un ciclo, no un menú de servicios. La mayoría de los proveedores cubre una y entrega el problema a la siguiente."
+  />
+
+  <section class="seccion">
+    <div class="contenedor pila pila--larga">
+      <Ciclo />
+
+      <div class="franja">
+        <p class="rotulo">Por qué un ciclo</p>
+        <div class="pila pila--corta">
+          <p>
+            Las organizaciones complejas no fallan por falta de capacidad técnica en alguna de
+            estas cuatro etapas. Fallan en las costuras: el diagnóstico que no se traduce en
+            decisiones, el plan que nadie implementa, el sistema que se construyó sobre el problema
+            equivocado, la evaluación que llega cuando ya no se puede corregir.
+          </p>
+          <p>
+            Cada traspaso entre proveedores pierde el contexto — y el contexto es justamente lo que
+            no cabe en un informe. Por eso sostenemos las cuatro con el mismo equipo.
+          </p>
+        </div>
+      </div>
+
+      {
+        capacidades.map((c) => {
+          const suyos = productos.filter((p) => p.data.capacidad === c.id);
+          return (
+            <article class="capacidad franja">
+              <div class="capacidad__marca">
+                <span class="capacidad__numeral" aria-hidden="true">
+                  {c.data.numeral}
+                </span>
+                <p class="rotulo">Capacidad {c.data.orden} de 4</p>
+              </div>
+              <div class="pila">
+                <div class="pila pila--corta">
+                  <h2>{c.data.titulo}</h2>
+                  <p class="capacidad__dolor">{c.data.dolor}</p>
+                  <p>{c.data.descripcion}</p>
+                </div>
+                <div class="capacidad__detalle">
+                  <div>
+                    <p class="rotulo">Disciplinas que integra</p>
+                    <ul class="lista">
+                      {c.data.disciplinas.map((d) => (
+                        <li>{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="rotulo">Productos</p>
+                    <ul class="capacidad__productos">
+                      {suyos.map((p) => (
+                        <li>
+                          <a href={`/productos/${p.id}`}>
+                            <span class="cifra">{p.data.codigo}</span> {p.data.titulo}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <p>
+                  <a class="enlace-flecha" href={`/capacidades/${c.id}`}>
+                    Ver {c.data.titulo.toLowerCase()} en detalle
+                  </a>
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .capacidad { padding-top: 2.5rem; border-top: 1px solid var(--linea); }
+  .capacidad__marca { display: flex; flex-direction: column; gap: .3rem; }
+  .capacidad__numeral { font-size: 1.8rem; line-height: 1; color: var(--celeste-alto); }
+  .capacidad__dolor {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--tinta-2);
+    border-left: 2px solid var(--celeste);
+    padding-left: 1rem;
+  }
+  .capacidad__detalle {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    padding-block: .5rem;
+  }
+  .capacidad__detalle > div { display: flex; flex-direction: column; gap: .6rem; }
+  .capacidad__productos { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+  .capacidad__productos a { font-size: .93rem; text-decoration: none; color: var(--tinta-2); }
+  .capacidad__productos a:hover { color: var(--azul); text-decoration: underline; }
+  .capacidad__productos .cifra { font-size: .8rem; color: var(--celeste-alto); margin-right: .3rem; }
+</style>

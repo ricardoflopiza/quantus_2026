@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Cierre from '../components/Cierre.astro';
+
+const pasos = [
+  {
+    titulo: 'Acordamos qué decisión está en juego',
+    texto:
+      'Antes de proponer un encargo definimos qué decisión concreta tiene que tomar la organización, quién la toma y cuándo. Si no hay una decisión asociada, el trabajo no tiene destino y conviene no hacerlo.',
+  },
+  {
+    titulo: 'Levantamos evidencia y la ponemos a prueba',
+    texto:
+      'Con métodos cuantitativos y cualitativos en el mismo diseño, y con los datos que la organización ya tiene. Todo hallazgo se triangula: si dos fuentes independientes no lo sostienen, se reporta como hipótesis, no como conclusión.',
+  },
+  {
+    titulo: 'Traducimos a decisiones y las implementamos',
+    texto:
+      'La entrega no es un informe: es una decisión propuesta con su fundamento, su costo, sus riesgos y su plan. Y cuando el encargo lo incluye, la construimos.',
+  },
+  {
+    titulo: 'Medimos y transferimos',
+    texto:
+      'Dejamos instalada la forma de saber si funcionó, y el método documentado para que el equipo interno pueda repetirlo. El cierre de un encargo no debería crear dependencia del siguiente.',
+  },
+];
+---
+
+<Base
+  titulo="Método"
+  seccion="metodo"
+  descripcion="Reproducibilidad, protección de datos y transferencia: las tres reglas que sostienen todo encargo de Quantus."
+>
+  <Encabezado
+    rotulo="Método"
+    titulo="Cómo trabajamos, y qué no negociamos."
+    bajada="No publicamos nuestra metodología para lucirla. La publicamos porque es lo que permite evaluar si nuestro trabajo se puede defender cuando alguien lo cuestione."
+  />
+
+  <section class="seccion">
+    <div class="contenedor pila pila--larga">
+      <div class="franja">
+        <p class="rotulo">Recorrido de un encargo</p>
+        <ol class="pasos">
+          {
+            pasos.map((p) => (
+              <li>
+                <h2>{p.titulo}</h2>
+                <p>{p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion regla">
+    <div class="contenedor franja">
+      <p class="rotulo">Regla 1</p>
+      <div class="pila">
+        <h2>Reproducibilidad</h2>
+        <p>
+          Todo resultado nuestro se puede reconstruir desde los datos originales. Entregamos los
+          datos y el código de cada análisis, junto con un anexo metodológico que documenta cada
+          decisión de procesamiento: qué se excluyó, con qué criterio, y qué habría cambiado si el
+          criterio hubiera sido otro.
+        </p>
+        <p>
+          No es transparencia decorativa. Es exactamente lo que permite sostener una conclusión
+          incómoda frente a un directorio, un donante, una contraloría o la prensa. Un resultado
+          que no se puede auditar vale lo que vale la confianza en quien lo firma — y esa confianza
+          se agota en la primera cifra que alguien logra discutir.
+        </p>
+        <p class="fina">
+          Consecuencia práctica: usamos herramientas de código abierto y formatos estándar. No
+          porque sean gratis, sino porque un resultado encerrado en una herramienta propietaria no
+          es auditable por un tercero.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion regla">
+    <div class="contenedor franja">
+      <p class="rotulo">Regla 2</p>
+      <div class="pila">
+        <h2>Los datos son de quien los genera</h2>
+        <p>
+          Trabajamos con datos de personas: trabajadores que responden una encuesta interna,
+          usuarios de un servicio público, beneficiarios de un programa social. Esas personas no
+          son la contraparte que nos contrata, y aun así son quienes asumen el riesgo si algo se
+          maneja mal.
+        </p>
+        <ul class="lista">
+          <li>
+            Quien responde sabe para qué se usará su respuesta, quién accederá a ella y por cuánto
+            tiempo se conserva.
+          </li>
+          <li>
+            El anonimato es una propiedad técnica del sistema, no una promesa del correo de
+            invitación: ningún reporte se genera bajo el umbral mínimo de respuestas, y el umbral
+            se aplica al cruce de filtros, que es donde ocurre la reidentificación.
+          </li>
+          <li>Los datos identificables se separan de las respuestas y se eliminan al cerrar el encargo.</li>
+          <li>La organización recibe su base de datos; nosotros no la reutilizamos para otros fines.</li>
+        </ul>
+        <p class="fina">
+          Además del argumento ético, hay uno práctico: una medición en la que la gente no confía
+          entrega respuestas prudentes, y las respuestas prudentes no sirven para decidir nada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion regla">
+    <div class="contenedor franja">
+      <p class="rotulo">Regla 3</p>
+      <div class="pila">
+        <h2>Decimos también cuando no funcionó</h2>
+        <p>
+          Un evaluador que siempre encuentra impacto positivo no está evaluando. Si el resultado es
+          que el programa no produjo el efecto buscado, así se reporta — con la misma claridad y
+          con las mismas garantías metodológicas que si hubiera funcionado.
+        </p>
+        <p>
+          Esto se acuerda antes de empezar, porque es la única forma de que la conclusión tenga
+          valor. Si el encargo requiere un informe que respalde una decisión ya tomada, no somos el
+          proveedor adecuado, y lo decimos en la primera reunión en lugar de en la última.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion bloque-gris">
+    <div class="contenedor franja">
+      <p class="rotulo">Herramientas</p>
+      <div class="pila">
+        <h2>Sobre la parte técnica</h2>
+        <p>
+          Construimos nuestro propio instrumental: modelos, plataformas, procesos de captura y
+          automatización, sistemas de visualización. Eso nos permite hacer en semanas lo que el
+          método tradicional hace en meses, y sostener después lo que construimos.
+        </p>
+        <p>
+          Qué lenguaje o qué librería usamos es una decisión de ingeniería que tomamos según el
+          encargo, y no debería ser un criterio de contratación. Lo que sí importa —y por eso está
+          en la regla 1— es que el resultado sea reproducible y que el código quede en manos de la
+          organización.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .pasos { list-style: none; display: flex; flex-direction: column; gap: 1.6rem; counter-reset: paso; padding: 0; }
+  .pasos li {
+    counter-increment: paso;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding-left: 3rem;
+    position: relative;
+  }
+  .pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: .35em;
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--celeste-alto);
+    letter-spacing: .08em;
+  }
+  .pasos h2 { font-size: 1.35rem; }
+  .pasos p { color: var(--tinta-2); font-size: .96rem; }
+
+  .regla { border-top: 1px solid var(--linea); }
+  .bloque-gris { background: var(--papel-3); border-top: 1px solid var(--linea); }
+</style>

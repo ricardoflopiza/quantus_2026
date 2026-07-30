@@ -1,0 +1,190 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../components/Encabezado.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import Cierre from '../../components/Cierre.astro';
+
+const productos = (await getCollection('productos')).sort((a, b) => a.data.orden - b.data.orden);
+const capacidades = (await getCollection('capacidades')).sort((a, b) => a.data.orden - b.data.orden);
+
+const filtros = [
+  { valor: 'todos', texto: 'Todos' },
+  ...capacidades.map((c) => ({ valor: c.id, texto: `${c.data.numeral} ${c.data.titulo}` })),
+  { valor: 'transversal', texto: 'Transversal' },
+];
+
+const puertas = productos.filter((p) => p.data.puertaDeEntrada);
+---
+
+<Base
+  titulo="Productos"
+  seccion="productos"
+  descripcion="Doce productos con alcance, entregables, duración y resultado definidos antes de empezar. Del diagnóstico organizacional a la evaluación de impacto."
+>
+  <Encabezado
+    rotulo="Productos"
+    titulo="Doce encargos que se pueden comprar."
+    bajada="Cada uno responde lo mismo: qué problema resuelve, para quién, qué recibe, con qué método y qué logra. Y también cuándo no es para usted."
+  />
+
+  <section class="seccion">
+    <div class="contenedor pila">
+      <div class="filtros">
+        <span class="rotulo">Filtrar por capacidad</span>
+        <div class="filtros__botones" role="group" aria-label="Filtrar productos por capacidad">
+          {
+            filtros.map((f) => (
+              <button
+                type="button"
+                class="pastilla"
+                data-filtro={f.valor}
+                aria-pressed={f.valor === 'todos' ? 'true' : 'false'}
+              >
+                {f.texto}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="rejilla rejilla--2" id="catalogo">
+        {
+          productos.map((p) => (
+            <TarjetaProducto
+              codigo={p.data.codigo}
+              titulo={p.data.titulo}
+              resultado={p.data.resultado}
+              problema={p.data.problema}
+              slug={p.id}
+              duracion={p.data.duracion}
+              formato={p.data.formato}
+              capacidad={p.data.capacidad}
+            />
+          ))
+        }
+      </div>
+      <p class="fina" id="sin-resultados" hidden>No hay productos en esa capacidad.</p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--ajustada entrada">
+    <div class="contenedor franja">
+      <p class="rotulo">Por dónde empezar</p>
+      <div class="pila">
+        <h2>Si nunca ha trabajado con nosotros.</h2>
+        <p>
+          No hace falta empezar por el encargo grande. Estos dos son acotados, se ven en semanas y
+          dejan un resultado que se puede medir — es la forma más simple de saber si nos entendemos
+          trabajando.
+        </p>
+        <div class="rejilla rejilla--2">
+          {
+            puertas.map((p) => (
+              <TarjetaProducto
+                codigo={p.data.codigo}
+                titulo={p.data.titulo}
+                resultado={p.data.resultado}
+                slug={p.id}
+                duracion={p.data.duracion}
+                formato={p.data.formato}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor franja">
+      <p class="rotulo">Cómo se compra</p>
+      <div class="pila">
+        <h2>Cuatro formas de contratar.</h2>
+        <div class="tabla-envoltura">
+          <table>
+            <thead>
+              <tr>
+                <th>Formato</th>
+                <th>Cuándo conviene</th>
+                <th>Productos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Puerta de entrada</strong></td>
+                <td>Primer trabajo juntos. Alcance acotado, resultado visible en semanas.</td>
+                <td class="cifra">P9 · P3</td>
+              </tr>
+              <tr>
+                <td><strong>Proyecto</strong></td>
+                <td>Un encargo con principio y fin, entregables definidos y fecha de cierre.</td>
+                <td class="cifra">P1 · P4 · P5 · P6 · P7 · P10</td>
+              </tr>
+              <tr>
+                <td><strong>Suscripción</strong></td>
+                <td>Cuando el valor está en la continuidad: medición, tablero u observatorio vivos.</td>
+                <td class="cifra">P2 · P8 · X1</td>
+              </tr>
+              <tr>
+                <td><strong>Acompañamiento</strong></td>
+                <td>Durante la ejecución de un cambio, o mientras el equipo interno toma el control.</td>
+                <td class="cifra">P5 · P11</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cierre
+    titulo="¿No sabe cuál necesita?"
+    texto="Es lo habitual, y elegir bien el encargo es la mitad del resultado. En una conversación de 60 minutos identificamos el problema y le decimos por dónde partir — incluso si es con otro proveedor."
+  />
+</Base>
+
+<style>
+  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .filtros__botones { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .pastilla {
+    font-family: var(--mono);
+    font-size: .73rem;
+    letter-spacing: .04em;
+    padding: .38rem .7rem;
+    background: var(--papel-2);
+    color: var(--tinta-2);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .pastilla:hover { border-color: var(--tinta-3); color: var(--tinta); }
+  .pastilla[aria-pressed='true'] {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+  }
+  .entrada { background: var(--papel-3); border-block: 1px solid var(--linea); }
+</style>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('.pastilla');
+  const fichas = document.querySelectorAll<HTMLElement>('#catalogo .ficha');
+  const aviso = document.querySelector<HTMLElement>('#sin-resultados');
+
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const filtro = boton.dataset.filtro;
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+
+      let visibles = 0;
+      fichas.forEach((ficha) => {
+        const coincide = filtro === 'todos' || ficha.dataset.capacidad === filtro;
+        ficha.hidden = !coincide;
+        if (coincide) visibles++;
+      });
+      if (aviso) aviso.hidden = visibles > 0;
+    });
+  });
+</script>

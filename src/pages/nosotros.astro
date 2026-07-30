@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Cierre from '../components/Cierre.astro';
+
+const disciplinas = [
+  'Investigación social',
+  'Estadística e inferencia causal',
+  'Política pública',
+  'Desarrollo organizacional',
+  'Diseño de servicios',
+  'Ingeniería de datos',
+  'Desarrollo de software',
+  'Análisis territorial',
+  'Psicometría',
+  'Visualización',
+  'Facilitación y participación',
+  'Gestión del cambio',
+];
+---
+
+<Base
+  titulo="Nosotros"
+  seccion="nosotros"
+  descripcion="Quantus integra disciplinas que normalmente están separadas: investigación, estrategia, desarrollo organizacional, datos e ingeniería, en un mismo equipo."
+>
+  <Encabezado
+    rotulo="Nosotros"
+    titulo="Que su organización se conozca a sí misma."
+    bajada="Esa frase es lo más cerca que tenemos de una declaración de propósito. Todo lo demás —los métodos, las plataformas, los informes— es instrumental."
+  />
+
+  <section class="seccion">
+    <div class="contenedor franja">
+      <p class="rotulo">Por qué existimos</p>
+      <div class="pila">
+        <p>
+          Las organizaciones complejas toman decisiones importantes sobre la base de supuestos que
+          nunca verificaron. No por descuido: porque verificarlos es caro, lento y requiere
+          capacidades que están repartidas entre profesiones que no se hablan entre sí.
+        </p>
+        <p>
+          El investigador social no construye el sistema. El ingeniero no diseña el instrumento de
+          medición. El consultor de estrategia no se queda a implementar. Cada uno hace bien su
+          parte y el problema del cliente sigue sin resolverse, porque el problema del cliente no
+          respeta esas fronteras.
+        </p>
+        <p>
+          <strong>
+            Quantus existe para sostener el ciclo completo con un solo equipo: comprender, diseñar,
+            construir y aprender.
+          </strong>
+          No es una capacidad heroica; es una decisión de cómo organizarse. Pero cambia el
+          resultado, porque el contexto —que es lo que se pierde en cada traspaso— no cabe en un
+          informe.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion bloque-gris">
+    <div class="contenedor franja">
+      <p class="rotulo">Cómo trabajamos</p>
+      <div class="pila">
+        <h2>Disciplinas que normalmente no se hablan.</h2>
+        <p>
+          Los equipos se arman por encargo, combinando las capacidades que el problema requiere. No
+          hay una disciplina protagonista: hay problemas que necesitan más estadística y otros que
+          necesitan más facilitación, y casi todos necesitan las dos en algún momento.
+        </p>
+        <ul class="disciplinas">
+          {disciplinas.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor franja">
+      <p class="rotulo">En qué creemos</p>
+      <div class="pila">
+        <div class="creencia">
+          <h3>El rigor no es un lujo académico</h3>
+          <p>
+            Es lo que hace que una conclusión sobreviva a la primera persona que la cuestione. Una
+            organización que decide con evidencia frágil descubre el problema en el peor momento
+            posible: cuando ya tomó la decisión.
+          </p>
+        </div>
+        <div class="creencia">
+          <h3>La evidencia no reemplaza el criterio</h3>
+          <p>
+            Los datos acotan la incertidumbre; no deciden. Quien tiene que elegir entre dos
+            objetivos legítimos que compiten está tomando una decisión política o de valores, y
+            ninguna cantidad de análisis se la va a tomar por él. Nuestro trabajo es que la tome
+            sabiendo qué está eligiendo.
+          </p>
+        </div>
+        <div class="creencia">
+          <h3>La capacidad se instala, no se arrienda</h3>
+          <p>
+            Un encargo bien hecho deja a la organización sabiendo más y pudiendo más, no
+            necesitando más consultoría. Es lo que hace la diferencia entre un proveedor y un
+            socio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion bloque-gris">
+    <div class="contenedor franja">
+      <p class="rotulo">Datos de la empresa</p>
+      <dl class="datos">
+        <div><dt>Nombre</dt><dd>Quantus</dd></div>
+        <div><dt>Ubicación</dt><dd>Providencia, Santiago de Chile</dd></div>
+        <div><dt>Contacto</dt><dd><a href="mailto:contacto@quantus.cl">contacto@quantus.cl</a></dd></div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd>
+            <a href="https://www.linkedin.com/company/19110524" target="_blank" rel="noopener noreferrer">
+              Quantus
+            </a>
+          </dd>
+        </div>
+      </dl>
+      <!--
+        PENDIENTE: agregar razón social y RUT — los pide toda licitación pública
+        y todo proceso de compra institucional.
+      -->
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .bloque-gris { background: var(--papel-3); border-block: 1px solid var(--linea); }
+
+  .disciplinas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    padding: 0;
+    margin-top: .4rem;
+  }
+  .disciplinas li {
+    font-family: var(--mono);
+    font-size: .74rem;
+    letter-spacing: .02em;
+    padding: .35rem .7rem;
+    background: var(--papel-2);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    color: var(--tinta-2);
+  }
+
+  .creencia { display: flex; flex-direction: column; gap: .35rem; padding-bottom: .4rem; }
+  .creencia h3 { font-size: 1.25rem; }
+  .creencia p { color: var(--tinta-2); }
+
+  .datos { display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; margin: 0; }
+  .datos div { display: flex; flex-direction: column; gap: .15rem; }
+  .datos dt {
+    font-family: var(--mono);
+    font-size: .66rem;
+    text-transform: uppercase;
+    letter-spacing: .11em;
+    color: var(--tinta-3);
+  }
+  .datos dd { margin: 0; font-size: .94rem; }
+</style>

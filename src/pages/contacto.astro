@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import { CORREO, ENDPOINT_FORMULARIO, URL_AGENDA } from '../config';
+---
+
+<Base
+  titulo="Contacto"
+  seccion="contacto"
+  descripcion="Una conversación de 60 minutos, sin costo: un diagnóstico preliminar de su problema y una recomendación de por dónde partir."
+>
+  <Encabezado
+    rotulo="Contacto"
+    titulo="Empecemos por entender el problema."
+    bajada="Una conversación de 60 minutos con nuestro equipo, sin costo y sin compromiso. Sale de ahí con un diagnóstico preliminar y una recomendación de por dónde partir — la contrate con nosotros o no."
+  />
+
+  <section class="seccion">
+    <div class="contenedor contacto">
+      <div class="contacto__forma">
+        <form id="formulario" action={ENDPOINT_FORMULARIO || undefined} method="POST" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="campo">
+            <label for="organizacion">Organización</label>
+            <input id="organizacion" name="organizacion" type="text" autocomplete="organization" required />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="campo">
+            <label for="problema">¿Qué problema tiene entre manos?</label>
+            <textarea id="problema" name="problema" rows="6" required></textarea>
+            <p class="campo__ayuda">
+              No hace falta que esté bien definido. De hecho, si estuviera bien definido
+              probablemente no necesitaría llamarnos.
+            </p>
+          </div>
+
+          <!-- Trampa para robots: una persona nunca ve ni completa este campo -->
+          <div class="visualmente-oculto" aria-hidden="true">
+            <label for="sitio-web">No completar</label>
+            <input id="sitio-web" name="sitio-web" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button class="boton" type="submit">Enviar</button>
+          <p class="campo__ayuda" id="estado" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="contacto__lado">
+        <div class="bloque">
+          <p class="rotulo">Directo</p>
+          <p><a href={`mailto:${CORREO}`}>{CORREO}</a></p>
+          <p class="fina">Providencia, Santiago de Chile</p>
+        </div>
+
+        {
+          URL_AGENDA && (
+            <div class="bloque">
+              <p class="rotulo">Agenda</p>
+              <p class="fina">Elija directamente un horario en el calendario del equipo.</p>
+              <a class="boton boton--linea" href={URL_AGENDA} target="_blank" rel="noopener noreferrer">
+                Ver horarios disponibles
+              </a>
+            </div>
+          )
+        }
+
+        <div class="bloque">
+          <p class="rotulo">Qué pasa después</p>
+          <ol class="pasos">
+            <li>Respondemos en un día hábil para coordinar la hora.</li>
+            <li>Conversamos 60 minutos: usted expone el problema, nosotros preguntamos.</li>
+            <li>
+              Le enviamos por escrito qué entendimos, qué haríamos y qué costaría, aproximadamente.
+            </li>
+          </ol>
+        </div>
+
+        <div class="bloque">
+          <p class="rotulo">Si está evaluando proveedores</p>
+          <p class="fina">
+            Pídanos referencias de trabajos en su sector, incluidos contactos de contraparte que
+            puedan responder por nosotros. Es la información más útil que le podemos dar y la
+            enviamos sin problema.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  @media (max-width: 860px) { .contacto { grid-template-columns: minmax(0, 1fr); } }
+
+  form { display: flex; flex-direction: column; gap: 1.1rem; max-width: 34rem; }
+  .campo { display: flex; flex-direction: column; gap: .35rem; }
+  .campo label { font-size: .88rem; font-weight: 600; }
+  .campo input, .campo textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--tinta);
+    background: var(--papel-2);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    padding: .65rem .8rem;
+    transition: border-color .16s ease;
+  }
+  .campo input:focus, .campo textarea:focus { border-color: var(--celeste-alto); }
+  .campo textarea { resize: vertical; min-height: 8rem; }
+  .campo input[aria-invalid='true'], .campo textarea[aria-invalid='true'] { border-color: #B4453A; }
+  .campo__ayuda { font-size: .82rem; color: var(--tinta-3); }
+  form .boton { align-self: flex-start; }
+
+  .contacto__lado { display: flex; flex-direction: column; gap: 1.6rem; }
+  .bloque { display: flex; flex-direction: column; gap: .45rem; }
+  .bloque .boton { align-self: flex-start; margin-top: .3rem; }
+  .pasos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    counter-reset: p;
+    padding: 0;
+  }
+  .pasos li {
+    counter-increment: p;
+    position: relative;
+    padding-left: 1.7rem;
+    font-size: .9rem;
+    color: var(--tinta-2);
+  }
+  .pasos li::before {
+    content: counter(p);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--mono);
+    font-size: .74rem;
+    color: var(--celeste-alto);
+  }
+</style>
+
+<script>
+  import { CORREO, ENDPOINT_FORMULARIO } from '../config';
+
+  const form = document.querySelector<HTMLFormElement>('#formulario');
+  const estado = document.querySelector<HTMLParagraphElement>('#estado');
+
+  function marcar(campo: HTMLInputElement | HTMLTextAreaElement, invalido: boolean) {
+    campo.setAttribute('aria-invalid', String(invalido));
+  }
+
+  form?.addEventListener('submit', async (evento) => {
+    const campos = ['nombre', 'organizacion', 'correo', 'problema'].map(
+      (id) => form.elements.namedItem(id) as HTMLInputElement | HTMLTextAreaElement
+    );
+
+    let valido = true;
+    campos.forEach((campo) => {
+      const vacio = !campo.value.trim();
+      const correoMalo = campo.id === 'correo' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campo.value);
+      marcar(campo, vacio || correoMalo);
+      if (vacio || correoMalo) valido = false;
+    });
+
+    if (!valido) {
+      evento.preventDefault();
+      if (estado) estado.textContent = 'Revise los campos marcados antes de enviar.';
+      campos.find((c) => c.getAttribute('aria-invalid') === 'true')?.focus();
+      return;
+    }
+
+    // Sin endpoint configurado, el formulario redacta el correo en el cliente
+    // del usuario en vez de fallar silenciosamente.
+    if (!ENDPOINT_FORMULARIO) {
+      evento.preventDefault();
+      const [nombre, organizacion, correo, problema] = campos.map((c) => c.value.trim());
+      const cuerpo = [
+        `Nombre: ${nombre}`,
+        `Organización: ${organizacion}`,
+        `Correo: ${correo}`,
+        '',
+        problema,
+      ].join('\n');
+      const asunto = `Conversación de diagnóstico — ${organizacion}`;
+      window.location.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      if (estado) {
+        estado.innerHTML = `Se abrió su cliente de correo con el mensaje redactado. Si no ocurrió nada, escríbanos directamente a <a href="mailto:${CORREO}">${CORREO}</a>.`;
+      }
+      return;
+    }
+
+    if (estado) estado.textContent = 'Enviando…';
+  });
+</script>

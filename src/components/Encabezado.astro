@@ -1,0 +1,27 @@
+---
+interface Props {
+  rotulo: string;
+  titulo: string;
+  bajada?: string;
+}
+const { rotulo, titulo, bajada } = Astro.props;
+---
+
+<section class="encabezado">
+  <div class="contenedor franja">
+    <p class="rotulo">{rotulo}</p>
+    <div class="pila pila--corta">
+      <h1>{titulo}</h1>
+      {bajada && <p class="bajada">{bajada}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .encabezado {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--linea);
+  }
+  .encabezado h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
+</style>

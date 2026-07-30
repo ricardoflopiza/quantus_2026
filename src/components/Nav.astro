@@ -1,0 +1,207 @@
+---
+interface Props { seccion?: string }
+const { seccion } = Astro.props;
+
+const enlaces = [
+  { href: '/capacidades', texto: 'Capacidades', slug: 'capacidades' },
+  { href: '/productos', texto: 'Productos', slug: 'productos' },
+  { href: '/casos', texto: 'Casos', slug: 'casos' },
+  { href: '/metodo', texto: 'Método', slug: 'metodo' },
+  { href: '/ideas', texto: 'Ideas', slug: 'ideas' },
+];
+---
+
+<header class="barra">
+  <div class="barra__interior contenedor">
+    <a class="marca" href="/" aria-label="Quantus · inicio">
+      <span class="marca__nombre">QUANTUS</span>
+      <span class="marca__glosa">Inteligencia organizacional aplicada</span>
+    </a>
+
+    <button
+      class="hamburguesa"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      aria-label="Abrir el menú"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Principal">
+      <ul class="menu__lista">
+        {
+          enlaces.map((e) => (
+            <li>
+              <a href={e.href} aria-current={seccion === e.slug ? 'page' : undefined}>
+                {e.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="menu__acciones">
+        <button class="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path
+              d="M10 2.6a7.4 7.4 0 1 0 7.4 7.4A5.9 5.9 0 0 1 10 2.6Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <a class="boton" href="/contacto">Agendar diagnóstico</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--papel) 90%, transparent);
+    backdrop-filter: blur(12px) saturate(1.3);
+    border-bottom: 1px solid var(--linea);
+  }
+  .barra__interior {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.1rem;
+  }
+
+  .marca {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-decoration: none;
+    color: var(--tinta);
+    flex-shrink: 0;
+  }
+  .marca__nombre {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: .28em;
+  }
+  .marca__glosa {
+    font-size: .66rem;
+    letter-spacing: .06em;
+    color: var(--tinta-3);
+    text-transform: uppercase;
+  }
+  @media (max-width: 420px) { .marca__glosa { display: none; } }
+
+  .menu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .menu__lista {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    list-style: none;
+    margin: 0;
+  }
+  .menu__lista a {
+    display: block;
+    padding: .45rem .6rem;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--tinta-2);
+    text-decoration: none;
+    border-radius: var(--radio);
+    transition: color .16s ease, background .16s ease;
+  }
+  .menu__lista a:hover { color: var(--tinta); background: var(--papel-3); }
+  .menu__lista a[aria-current='page'] { color: var(--azul); }
+
+  .menu__acciones { display: flex; align-items: center; gap: .6rem; }
+  .menu__acciones .boton { font-size: .845rem; padding: .58rem 1rem; white-space: nowrap; }
+
+  .tema {
+    display: grid;
+    place-items: center;
+    width: 2.1rem; height: 2.1rem;
+    border: 1px solid var(--linea);
+    background: transparent;
+    color: var(--tinta-2);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: color .16s ease, border-color .16s ease;
+  }
+  .tema:hover { color: var(--tinta); border-color: var(--tinta-3); }
+
+  .hamburguesa {
+    display: none;
+    margin-left: auto;
+    width: 2.4rem; height: 2.4rem;
+    border: 1px solid var(--linea);
+    background: transparent;
+    border-radius: var(--radio);
+    cursor: pointer;
+    padding: .6rem .55rem;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hamburguesa span {
+    display: block; height: 1.5px; width: 100%;
+    background: var(--tinta-2);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .hamburguesa[aria-expanded='true'] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .hamburguesa[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .hamburguesa[aria-expanded='true'] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+  @media (max-width: 880px) {
+    .hamburguesa { display: flex; }
+    .menu {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      margin: 0;
+      padding: 1.1rem clamp(1.1rem, 4vw, 3rem) 1.5rem;
+      background: var(--papel);
+      border-bottom: 1px solid var(--linea);
+      box-shadow: var(--sombra);
+      display: none;
+    }
+    .menu[data-abierto='true'] { display: flex; }
+    .menu__lista { flex-direction: column; align-items: stretch; gap: 0; }
+    .menu__lista a { padding: .7rem .2rem; border-bottom: 1px solid var(--linea-suave); border-radius: 0; }
+    .menu__acciones { justify-content: space-between; }
+    .menu__acciones .boton { flex: 1; justify-content: center; }
+  }
+</style>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.hamburguesa');
+  const menu = document.querySelector<HTMLElement>('#menu-principal');
+  boton?.addEventListener('click', () => {
+    const abierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', String(!abierto));
+    boton.setAttribute('aria-label', abierto ? 'Abrir el menú' : 'Cerrar el menú');
+    menu?.setAttribute('data-abierto', String(!abierto));
+  });
+
+  document.querySelector<HTMLButtonElement>('.tema')?.addEventListener('click', () => {
+    const raiz = document.documentElement;
+    const actual =
+      raiz.dataset.theme ??
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nuevo = actual === 'dark' ? 'light' : 'dark';
+    raiz.dataset.theme = nuevo;
+    try {
+      localStorage.setItem('quantus-tema', nuevo);
+    } catch (e) {
+      /* modo privado: el tema dura lo que la pestaña */
+    }
+  });
+</script>

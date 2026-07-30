@@ -1,0 +1,266 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import Cierre from '../../components/Cierre.astro';
+
+export async function getStaticPaths() {
+  const productos = await getCollection('productos');
+  return productos.map((p) => ({ params: { slug: p.id }, props: { producto: p } }));
+}
+
+const { producto } = Astro.props;
+const d = producto.data;
+const { Content } = await render(producto);
+
+const todos = await getCollection('productos');
+const complementarios = d.combinaCon
+  .map((codigo) => todos.find((p) => p.data.codigo === codigo))
+  .filter((p) => p !== undefined);
+
+const capacidades = await getCollection('capacidades');
+const capacidad = capacidades.find((c) => c.id === d.capacidad);
+
+const casos = (await getCollection('casos')).filter(
+  (c) => !c.data.borrador && c.data.productos.includes(d.codigo)
+);
+
+const etiquetaFormato = {
+  proyecto: 'Proyecto con principio y fin',
+  suscripcion: 'Suscripción',
+  retainer: 'Acompañamiento continuo',
+}[d.formato];
+---
+
+<Base titulo={d.titulo} seccion="productos" descripcion={d.resultado}>
+  <article>
+    <header class="cabecera">
+      <div class="contenedor franja">
+        <div class="cabecera__marca">
+          <span class="cabecera__codigo cifra">{d.codigo}</span>
+          {
+            capacidad && (
+              <a class="cabecera__capacidad" href={`/capacidades/${capacidad.id}`}>
+                {capacidad.data.numeral} {capacidad.data.titulo}
+              </a>
+            )
+          }
+        </div>
+        <div class="pila pila--corta">
+          <h1>{d.titulo}</h1>
+          <p class="bajada">{d.resultado}</p>
+          <dl class="cabecera__datos">
+            <div><dt>Formato</dt><dd>{etiquetaFormato}</dd></div>
+            <div><dt>Duración</dt><dd>{d.duracion}</dd></div>
+            {d.puertaDeEntrada && <div><dt>Nota</dt><dd>Buen primer encargo</dd></div>}
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <section class="seccion">
+      <div class="contenedor franja">
+        <p class="rotulo">¿Le pasa esto?</p>
+        <div class="pila">
+          <blockquote class="cita">
+            <p>{d.problema}</p>
+          </blockquote>
+          <div class="prosa">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ajustada bloque-gris">
+      <div class="contenedor franja">
+        <p class="rotulo">Para quién es</p>
+        <div class="pila">
+          <p>{d.paraQuien}</p>
+          <div class="descarte">
+            <p class="rotulo">Cuándo no es para usted</p>
+            <p>{d.noEsParaUsted}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor franja">
+        <p class="rotulo">Qué recibe</p>
+        <div class="pila">
+          <h2>Entregables</h2>
+          <ul class="lista lista--numerada">
+            {d.entregables.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ajustada">
+      <div class="contenedor franja">
+        <p class="rotulo">Cómo lo hacemos</p>
+        <div class="pila">
+          <div class="dos-columnas">
+            <div>
+              <h3>Metodologías</h3>
+              <ul class="lista">
+                {d.metodologias.map((m) => <li>{m}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3>Capacidades que involucra</h3>
+              <ul class="lista">
+                {d.capacidadesRequeridas.map((c) => <li>{c}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion bloque-gris">
+      <div class="contenedor franja">
+        <p class="rotulo">Qué logra</p>
+        <div class="pila">
+          <h2>Resultados</h2>
+          <ul class="lista">
+            {d.resultados.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {
+      casos.length > 0 && (
+        <section class="seccion">
+          <div class="contenedor franja">
+            <p class="rotulo">Trabajo hecho</p>
+            <div class="pila">
+              <h2>Casos con este producto</h2>
+              <ul class="lista">
+                {casos.map((c) => (
+                  <li>
+                    <a href={`/casos/${c.id}`}>{c.data.titulo}</a> — {c.data.cifra.valor}{' '}
+                    {c.data.cifra.glosa}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      complementarios.length > 0 && (
+        <section class="seccion">
+          <div class="contenedor pila">
+            <div class="franja">
+              <p class="rotulo">Suele combinarse con</p>
+              <p class="fina">
+                Rara vez un encargo llega solo: un diagnóstico termina en un rediseño, un rediseño
+                necesita un sistema, y un sistema necesita medición.
+              </p>
+            </div>
+            <div class="rejilla rejilla--2">
+              {complementarios.map((p) => (
+                <TarjetaProducto
+                  codigo={p!.data.codigo}
+                  titulo={p!.data.titulo}
+                  resultado={p!.data.resultado}
+                  slug={p!.id}
+                  duracion={p!.data.duracion}
+                  formato={p!.data.formato}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </article>
+
+  <Cierre
+    titulo={`¿Le calza ${d.titulo}?`}
+    texto="En una conversación de 60 minutos revisamos si este es el encargo correcto para su problema, o si conviene otro. Sin costo y sin compromiso."
+  />
+</Base>
+
+<style>
+  .cabecera {
+    padding-block: clamp(2.5rem, 6vw, 4rem) clamp(2rem, 4vw, 2.8rem);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cabecera h1 { font-size: clamp(2rem, 4.6vw, 3rem); }
+  .cabecera__marca { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+  .cabecera__codigo { font-size: 1.4rem; color: var(--celeste-alto); }
+  .cabecera__capacidad {
+    font-family: var(--mono);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    text-decoration: none;
+    color: var(--tinta-3);
+  }
+  .cabecera__capacidad:hover { color: var(--azul); }
+  .cabecera__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    margin: .6rem 0 0;
+    padding-top: .9rem;
+    border-top: 1px solid var(--linea-suave);
+  }
+  .cabecera__datos div { display: flex; flex-direction: column; gap: .1rem; }
+  .cabecera__datos dt {
+    font-family: var(--mono);
+    font-size: .66rem;
+    text-transform: uppercase;
+    letter-spacing: .11em;
+    color: var(--tinta-3);
+  }
+  .cabecera__datos dd { margin: 0; font-size: .92rem; color: var(--tinta-2); }
+
+  .cita { margin: 0; border-left: 3px solid var(--celeste); padding-left: 1.1rem; }
+  .cita p {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .prosa { display: flex; flex-direction: column; gap: 1.05rem; }
+  .prosa :global(p) { max-width: var(--medida); }
+
+  .bloque-gris { background: var(--papel-3); border-block: 1px solid var(--linea); }
+
+  .descarte {
+    border-left: 2px solid var(--linea);
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+  .descarte p:last-child { color: var(--tinta-2); font-size: .94rem; }
+
+  .lista--numerada { counter-reset: item; }
+  .lista--numerada li { counter-increment: item; padding-left: 2rem; }
+  .lista--numerada li::before {
+    content: counter(item, decimal-leading-zero);
+    width: auto; height: auto;
+    background: none;
+    top: 0;
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--celeste-alto);
+  }
+
+  .dos-columnas {
+    display: grid;
+    gap: 1.5rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .dos-columnas > div { display: flex; flex-direction: column; gap: .7rem; }
+  .dos-columnas h3 { font-size: 1.15rem; }
+</style>

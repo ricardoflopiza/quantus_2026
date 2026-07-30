@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Pie from '../components/Pie.astro';
+import { GA4 } from '../config';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Slug de la sección activa en el menú */
+  seccion?: string;
+  /** Título ya completo: no se le agrega el sufijo de marca */
+  tituloCompleto?: boolean;
+}
+
+const { titulo, descripcion, seccion, tituloCompleto = false } = Astro.props;
+const tituloPagina = tituloCompleto ? titulo : `${titulo} · Quantus`;
+const canonica = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '') || Astro.site!.href;
+const imagenSocial = new URL('/images/quantus.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloPagina}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <meta name="theme-color" content="#2C5F8E" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0D1319" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quantus" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenSocial} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloPagina} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenSocial} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'Quantus',
+        url: 'https://www.quantus.cl',
+        logo: 'https://www.quantus.cl/images/quantus.png',
+        description:
+          'Quantus ayuda a organizaciones complejas a comprender sus problemas, diseñar soluciones, implementarlas y aprender de los resultados.',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Providencia',
+          addressRegion: 'Región Metropolitana',
+          addressCountry: 'CL',
+        },
+        sameAs: ['https://www.linkedin.com/company/19110524', 'https://www.instagram.com/quantus.cl'],
+      })}
+    />
+
+    {
+      /* Analítica: sólo se carga si hay una propiedad GA4 configurada en src/config.ts.
+         La propiedad antigua (UA-138047677-1) era Universal Analytics y dejó de
+         procesar datos en julio de 2023 — no se migra, se reemplaza. */
+      GA4 && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4)}`} />
+          <script
+            is:inline
+            set:html={`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', ${JSON.stringify(GA4)}, { anonymize_ip: true });
+            `}
+          />
+        </>
+      )
+    }
+
+    <!-- Fija el tema antes del primer pintado para que no haya destello -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('quantus-tema');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+    <Nav seccion={seccion} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

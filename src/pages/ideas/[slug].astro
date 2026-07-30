@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cierre from '../../components/Cierre.astro';
+
+export async function getStaticPaths() {
+  const ideas = (await getCollection('ideas')).filter((i) => !i.data.borrador);
+  return ideas.map((i) => ({ params: { slug: i.id }, props: { idea: i } }));
+}
+
+const { idea } = Astro.props;
+const { Content } = await render(idea);
+const formato = new Intl.DateTimeFormat('es-CL', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const otras = (await getCollection('ideas'))
+  .filter((i) => !i.data.borrador && i.id !== idea.id)
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 2);
+---
+
+<Base titulo={idea.data.titulo} seccion="ideas" descripcion={idea.data.bajada}>
+  <article class="articulo">
+    <header class="contenedor articulo__cabecera">
+      <p class="rotulo">
+        {idea.data.tipo} ·
+        <time datetime={idea.data.fecha.toISOString().slice(0, 10)}>
+          {formato.format(idea.data.fecha)}
+        </time>
+      </p>
+      <h1>{idea.data.titulo}</h1>
+      <p class="bajada">{idea.data.bajada}</p>
+    </header>
+
+    <div class="contenedor articulo__cuerpo">
+      <Content />
+    </div>
+  </article>
+
+  {
+    otras.length > 0 && (
+      <section class="seccion">
+        <div class="contenedor franja">
+          <p class="rotulo">Seguir leyendo</p>
+          <ul class="lista">
+            {otras.map((o) => (
+              <li>
+                <a href={`/ideas/${o.id}`}>{o.data.titulo}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <Cierre />
+</Base>
+
+<style>
+  .articulo { padding-top: clamp(2.5rem, 6vw, 4rem); }
+  .articulo__cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid var(--linea);
+  }
+  .articulo__cabecera h1 { font-size: clamp(2rem, 4.6vw, 3rem); max-width: 20ch; }
+  .articulo__cabecera .bajada { max-width: var(--medida); }
+
+  .articulo__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    padding-block: 2rem 1rem;
+    font-size: 1.06rem;
+    line-height: 1.7;
+  }
+  .articulo__cuerpo :global(p) { max-width: var(--medida); }
+  .articulo__cuerpo :global(h2) {
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    margin-top: 1.4rem;
+    max-width: var(--medida);
+  }
+  .articulo__cuerpo :global(h3) { font-size: 1.2rem; margin-top: .8rem; }
+  .articulo__cuerpo :global(ol),
+  .articulo__cuerpo :global(ul) {
+    padding-left: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    max-width: var(--medida);
+  }
+  .articulo__cuerpo :global(li::marker) { color: var(--celeste-alto); }
+  .articulo__cuerpo :global(strong) { font-weight: 650; }
+  .articulo__cuerpo :global(blockquote) {
+    border-left: 3px solid var(--celeste);
+    padding-left: 1.1rem;
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+  }
+</style>

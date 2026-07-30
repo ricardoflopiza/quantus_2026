@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../components/Encabezado.astro';
+import Cierre from '../../components/Cierre.astro';
+
+const ideas = (await getCollection('ideas'))
+  .filter((i) => !i.data.borrador)
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+
+const formato = new Intl.DateTimeFormat('es-CL', { year: 'numeric', month: 'long' });
+---
+
+<Base
+  titulo="Ideas"
+  seccion="ideas"
+  descripcion="Tesis, análisis y notas metodológicas sobre decisión organizacional, evidencia y medición."
+>
+  <Encabezado
+    rotulo="Ideas"
+    titulo="En qué estamos pensando."
+    bajada="Tesis sobre cómo deciden las organizaciones, notas metodológicas y análisis con datos propios. Publicamos lo que usamos, no lo que suena bien."
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <ul class="ideas">
+        {
+          ideas.map((i) => (
+            <li>
+              <a href={`/ideas/${i.id}`}>
+                <span class="ideas__meta">
+                  <span class="ideas__tipo">{i.data.tipo}</span>
+                  <time datetime={i.data.fecha.toISOString().slice(0, 10)}>
+                    {formato.format(i.data.fecha)}
+                  </time>
+                </span>
+                <span class="ideas__cuerpo">
+                  <span class="ideas__titulo">{i.data.titulo}</span>
+                  <span class="ideas__bajada">{i.data.bajada}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .ideas { list-style: none; display: flex; flex-direction: column; gap: 0; padding: 0; }
+  .ideas li { border-top: 1px solid var(--linea); }
+  .ideas li:last-child { border-bottom: 1px solid var(--linea); }
+  .ideas a {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: .4rem 2rem;
+    padding: 1.5rem .3rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background .16s ease;
+  }
+  .ideas a:hover { background: var(--papel-3); }
+  .ideas__meta { display: flex; flex-direction: column; gap: .2rem; padding-top: .3em; }
+  .ideas__tipo {
+    font-family: var(--mono);
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .11em;
+    color: var(--celeste-alto);
+  }
+  .ideas__meta time { font-family: var(--mono); font-size: .7rem; color: var(--tinta-3); }
+  .ideas__cuerpo { display: flex; flex-direction: column; gap: .3rem; }
+  .ideas__titulo { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.2; }
+  .ideas__bajada { font-size: .95rem; color: var(--tinta-2); max-width: var(--medida); }
+  @media (max-width: 660px) {
+    .ideas a { grid-template-columns: minmax(0, 1fr); }
+    .ideas__meta { flex-direction: row; gap: .8rem; padding-top: 0; }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../components/Encabezado.astro';
+import Cierre from '../../components/Cierre.astro';
+
+const casos = (await getCollection('casos'))
+  .filter((c) => !c.data.borrador)
+  .sort((a, b) => b.data.anio - a.data.anio);
+
+const sectores = {
+  publico: 'Sector público y territorial',
+  fundaciones: 'Fundaciones y cooperación',
+  organizaciones: 'Organizaciones complejas',
+};
+---
+
+<Base
+  titulo="Casos"
+  seccion="casos"
+  descripcion="Trabajo realizado con organizaciones públicas, fundaciones y organizaciones complejas, con la cifra de resultado."
+>
+  <Encabezado
+    rotulo="Casos"
+    titulo="Trabajo hecho, con la cifra."
+    bajada="Nuestra regla editorial: un caso sin cifra de resultado no se publica. Se reescribe hasta tenerla, o se deja fuera."
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      {
+        casos.length > 0 ? (
+          <div class="pila">
+            <ul class="casos">
+              {casos.map((c) => (
+                <li>
+                  <a href={`/casos/${c.id}`}>
+                    <span class="casos__cifra cifra">{c.data.cifra.valor}</span>
+                    <span class="casos__cuerpo">
+                      <span class="casos__titulo">{c.data.titulo}</span>
+                      <span class="casos__glosa">{c.data.cifra.glosa}</span>
+                    </span>
+                    <span class="casos__meta">
+                      {c.data.cliente} · {sectores[c.data.sector]} · {c.data.anio}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <div class="franja">
+            <p class="rotulo">Estado</p>
+            <div class="pila">
+              <h2>Estamos documentando nuestros casos.</h2>
+              <p>
+                Tenemos años de trabajo con organizaciones públicas, fundaciones y empresas. Lo que
+                no tenemos todavía es ese trabajo publicado como corresponde: con la cifra de
+                resultado verificada contra su línea base y con la autorización de cada
+                organización para usar su nombre.
+              </p>
+              <p>
+                Preferimos publicarlos así, aunque tome más tiempo. Un caso que dice «mejoramos
+                sustancialmente la gestión» no le sirve a nadie para decidir si contratarnos.
+              </p>
+              <div class="aviso">
+                <p class="rotulo">Mientras tanto</p>
+                <p>
+                  Si necesita referencias concretas de trabajos en su sector —incluidos contactos
+                  de contraparte que puedan responder por nosotros— pídalas y se las enviamos.
+                </p>
+                <p>
+                  <a class="enlace-flecha" href="/contacto">
+                    Pedir referencias
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .casos { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .casos li { border-top: 1px solid var(--linea); }
+  .casos li:last-child { border-bottom: 1px solid var(--linea); }
+  .casos a {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: .3rem 1.8rem;
+    padding: 1.4rem .3rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background .16s ease;
+  }
+  .casos a:hover { background: var(--papel-3); }
+  .casos__cifra { grid-row: span 2; font-size: 2.1rem; line-height: 1; color: var(--azul); }
+  .casos__cuerpo { display: flex; flex-direction: column; gap: .15rem; }
+  .casos__titulo { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
+  .casos__glosa { font-size: .92rem; color: var(--tinta-2); }
+  .casos__meta {
+    font-family: var(--mono);
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--tinta-3);
+  }
+  @media (max-width: 620px) {
+    .casos a { grid-template-columns: minmax(0, 1fr); }
+    .casos__cifra { grid-row: auto; }
+  }
+
+  .aviso {
+    border-left: 2px solid var(--celeste);
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+</style>
