@@ -28,7 +28,15 @@ const imagenSocial = new URL('/images/quantus.png', Astro.site).href;
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
     <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <meta name="theme-color" content="#2C5F8E" media="(prefers-color-scheme: light)" />
+
+    <!-- Rajdhani: la tipografía de la marca, la misma del sitio anterior -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap"
+    />
+    <meta name="theme-color" content="#3D6B96" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0D1319" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
