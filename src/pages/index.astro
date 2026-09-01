@@ -67,33 +67,14 @@ const segmentos = [
     </div>
   </section>
 
-  <!-- B2 · Credibilidad -->
-  <section class="seccion seccion--ajustada credibilidad">
-    <div class="contenedor franja">
-      <p class="rotulo">Confían en nosotros</p>
-      <div class="pila pila--corta">
-        <ul class="credibilidad__logos" aria-label="Organizaciones con las que hemos trabajado">
-          {
-            Array.from({ length: 5 }).map(() => (
-              <li class="credibilidad__hueco" aria-hidden="true">
-                <span>pendiente</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="fina">
-          Los logos de las organizaciones con las que hemos trabajado se publican una vez
-          confirmada la autorización de uso de cada marca.
-          <!--
-            PARA ACTIVAR: los archivos ya están en /public/images/clientes/
-            (unesco.png, inter.png, nuevos_aires.png, obs.png, comp.png).
-            Reemplazar la lista de huecos de arriba por <img> con su alt correspondiente
-            y borrar este párrafo.
-          -->
-        </p>
-      </div>
-    </div>
-  </section>
+  <!--
+    B2 · Credibilidad — FUERA POR AHORA.
+    Iba una franja «Confían en nosotros» con los logos de clientes. Se
+    retira hasta que estén confirmadas las autorizaciones de uso de marca.
+    Los archivos están en /public/images/clientes/ (unesco.png, inter.png,
+    nuevos_aires.png, obs.png, comp.png); el CSS .credibilidad__* se quitó
+    junto con el bloque.
+  -->
 
   <!-- B3 · El problema -->
   <section class="seccion problema">
@@ -378,31 +359,6 @@ const segmentos = [
   .portada__acciones { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .4rem; }
   .portada__ciclo { display: flex; flex-direction: column; gap: .9rem; }
 
-  /* ── B2 credibilidad ─────────────────────────────────── */
-  .credibilidad__logos {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem;
-    margin: 0;
-  }
-  .credibilidad__hueco {
-    flex: 1 1 8rem;
-    min-height: 3.6rem;
-    display: grid;
-    place-items: center;
-    border: 1px dashed var(--linea);
-    border-radius: var(--radio);
-    background: var(--papel-2);
-  }
-  .credibilidad__hueco span {
-    font-family: var(--mono);
-    font-size: .64rem;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    color: var(--tinta-3);
-    opacity: .6;
-  }
 
   /* ── B3 problema ─────────────────────────────────────── */
   .problema__citas { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
